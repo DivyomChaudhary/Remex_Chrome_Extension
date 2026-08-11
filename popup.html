@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remex – Schedule</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #0f1117;
+      --surface:     #1a1d27;
+      --surface-2:   #222636;
+      --border:      #2e3247;
+      --accent:      #6c63ff;
+      --accent-glow: rgba(108, 99, 255, 0.35);
+      --accent-dim:  #4e46c7;
+      --text:        #e8eaf6;
+      --text-muted:  #8b90a8;
+      --danger:      #ff6b6b;
+      --success:     #4ecca3;
+      --radius:      10px;
+      --transition:  0.2s ease;
+    }
+
+    body {
+      width: 380px;
+      min-height: 300px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 14px;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* ── Header ───────────────────────────────────────── */
+    .header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #1a1d27 100%);
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 120px; height: 120px;
+      background: var(--accent-glow);
+      border-radius: 50%;
+      filter: blur(40px);
+      pointer-events: none;
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+    .logo-icon {
+      width: 34px; height: 34px;
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 16px var(--accent-glow);
+    }
+    .logo-icon svg { width: 18px; height: 18px; fill: #fff; }
+    .header h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+    .header p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ── Main Content ─────────────────────────────────── */
+    .content { padding: 18px 20px; }
+
+    /* ── Schedule Rows ────────────────────────────────── */
+    #schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    /* Custom scrollbar */
+    #schedule-list::-webkit-scrollbar { width: 4px; }
+    #schedule-list::-webkit-scrollbar-track { background: transparent; }
+    #schedule-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+    .schedule-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      animation: rowSlideIn 0.25s ease;
+    }
+    @keyframes rowSlideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .schedule-row:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .row-number {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      min-width: 18px;
+      text-align: center;
+    }
+
+    .input-time {
+      width: 80px;
+      flex-shrink: 0;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'Inter', monospace;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 8px;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .input-time:focus { border-color: var(--accent); }
+    /* style the native time picker to match dark theme */
+    .input-time::-webkit-calendar-picker-indicator {
+      filter: invert(0.7) sepia(1) hue-rotate(200deg);
+      cursor: pointer;
+    }
+
+    .input-label {
+      flex: 1;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      padding: 6px 10px;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .input-label:focus { border-color: var(--accent); }
+    .input-label::placeholder { color: var(--text-muted); }
+
+    .btn-remove {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      transition: color var(--transition), background var(--transition);
+    }
+    .btn-remove:hover { color: var(--danger); background: rgba(255,107,107,0.1); }
+    .btn-remove svg { width: 14px; height: 14px; }
+
+    /* ── Empty State ──────────────────────────────────── */
+    #empty-state {
+      text-align: center;
+      padding: 24px 0 10px;
+      color: var(--text-muted);
+      font-size: 13px;
+      display: none;
+    }
+    #empty-state svg { width: 36px; height: 36px; opacity: 0.3; margin-bottom: 8px; }
+
+    /* ── Action Buttons ───────────────────────────────── */
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+      outline: none;
+    }
+    .btn svg { width: 14px; height: 14px; }
+
+    .btn-add {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      flex: 1;
+    }
+    .btn-add:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(108, 99, 255, 0.08);
+    }
+
+    .btn-save {
+      background: linear-gradient(135deg, var(--accent), #a78bfa);
+      color: #fff;
+      flex: 2;
+      box-shadow: 0 4px 14px var(--accent-glow);
+    }
+    .btn-save:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px var(--accent-glow);
+    }
+    .btn-save:active { transform: translateY(0); }
+
+    /* ── Toast Notification ───────────────────────────── */
+    #toast {
+      position: fixed;
+      bottom: 18px; left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--success);
+      color: #0f1117;
+      font-weight: 600;
+      font-size: 12px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 999;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ── Footer ───────────────────────────────────────── */
+    .footer {
+      padding: 10px 20px 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 6px var(--success);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.4; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────── -->
+  <div class="header">
+    <div class="header-logo">
+      <div class="logo-icon">
+        <!-- Clock icon -->
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm.5 11H11V7h1.5v4.26l3.5 2.08-.75 1.26-2.75-1.6z"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Remex</h1>
+        <p>Daily Schedule Reminder</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main Content ────────────────────────── -->
+  <div class="content">
+    <!-- Schedule rows container -->
+    <div id="schedule-list"></div>
+
+    <!-- Empty state (shown when no rows) -->
+    <div id="empty-state">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+      <p>No schedule entries yet.<br/>Add your first time block below.</p>
+    </div>
+
+    <!-- Add Row + Save buttons -->
+    <div class="actions">
+      <button class="btn btn-add" id="btn-add">
+        <!-- Plus icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H13v6h-2v-6H5v-2h6V5h2v6h6z"/></svg>
+        Add Row
+      </button>
+      <button class="btn btn-save" id="btn-save">
+        <!-- Checkmark icon -->
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z"/></svg>
+        Save Schedule
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────── -->
+  <div class="footer">
+    <div class="status-dot"></div>
+    <span>Background worker active — checking time every minute</span>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast">✓ Schedule saved successfully!</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+/*
+ * styles.css — Remex
+ *
+ * This file is declared in manifest.json as a content script CSS.
+ * It is injected into every host page alongside content.js.
+ *
+ * Because content.js uses a Shadow DOM (<remex-alert>), host-page
+ * styles cannot reach the bubble's internals — and our styles here
+ * cannot accidentally affect the host page either.
+ *
+ * This file is intentionally minimal: it only resets the Shadow Host
+ * element itself (positioning is set inline via JS for reliability).
+ * All bubble-internal CSS lives inside getBubbleCSS() in content.js,
+ * which is injected directly into the Shadow Root.
+ */
+
+/* Ensure the custom element host has no layout side-effects */
+remex-alert {
+  all: initial;
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 2147483647;
+  display: block;
+}
