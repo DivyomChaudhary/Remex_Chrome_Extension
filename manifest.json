@@ -2,23 +2,29 @@
   "manifest_version": 3,
   "name": "Remex – Daily Schedule Reminder",
   "version": "1.0.0",
-  "description": "A gentle, non-intrusive floating reminder for your daily schedule.",
+  "description": "A gentle, non-intrusive floating reminder for your daily schedule. Set your timetable once and get a soft alert bubble when each time block arrives.",
+
+  "minimum_chrome_version": "102",
 
   "permissions": [
     "storage",
     "alarms",
     "tabs",
-    "activeTab",
     "scripting"
   ],
 
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
 
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Remex – Schedule"
+    "default_title": "Remex – Daily Schedule"
   },
 
   "content_scripts": [
@@ -29,6 +35,10 @@
       "run_at": "document_idle"
     }
   ],
+
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'"
+  },
 
   "icons": {
     "16":  "icons/icon16.png",
