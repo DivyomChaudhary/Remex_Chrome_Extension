@@ -2,7 +2,7 @@
 
 > A gentle, non-intrusive Chrome extension that floats a reminder bubble on your screen when each time block of your day arrives.
 
-![Remex screenshot placeholder](docs/screenshot.png)
+![Remex](https://divyom-projects.s3.us-east-1.amazonaws.com/remex.png)
 
 ---
 
